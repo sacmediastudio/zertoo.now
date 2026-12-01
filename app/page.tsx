@@ -3,6 +3,7 @@ import LandingFooter from "./landing/footer";
 import Hero from "./landing/hero";
 import Categories from "./landing/categories";
 import AppShowcase from "./landing/app-showcase";
+import ReelsShowcase from "./landing/reels-showcase";
 import Discover from "./landing/discover";
 import Cta from "./landing/cta";
 
@@ -14,6 +15,7 @@ export default function LandingPage() {
         <Hero />
         <Categories />
         <AppShowcase />
+        <ReelsShowcase />
         <Discover />
         <Cta />
       </main>

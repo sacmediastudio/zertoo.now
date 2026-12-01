@@ -197,6 +197,15 @@ export const translations = {
         getApp: "Descargar App",
         handNote: ["Buena", "Comida", "Sucede", "Aquí"],
       },
+      reelsShowcase: {
+        badge: "Reels",
+        titleLine1: "Mira el plato",
+        titleHighlight: "antes de pedirlo.",
+        subtitle: "Además de menús y promociones, ahora puedes ver videos y reels de los restaurantes. Si algo te antoja, abre el menú directo desde el video.",
+        points: ["Videos cortos de los platos y el ambiente", "Botón “Ver menú” dentro del video", "Dale like y comparte tus favoritos"],
+        cta: "Ver reels en la app",
+        videoLabel: "Demostración de los reels de ZertooEats: videos de restaurantes con botón para abrir el menú",
+      },
       discover: {
         titlePrefix: "Descubre más.",
         titleHighlight: "Come mejor.",
@@ -402,6 +411,15 @@ export const translations = {
         saveFavorites: "Save your favorites",
         getApp: "Get the App",
         handNote: ["Good", "Food", "Happens", "Here"],
+      },
+      reelsShowcase: {
+        badge: "Reels",
+        titleLine1: "See the dish",
+        titleHighlight: "before you order.",
+        subtitle: "Besides menus and deals, you can now watch videos and reels from restaurants. Craving something? Open the menu right from the video.",
+        points: ["Short videos of the food and the vibe", "“View menu” button inside the video", "Like and share your favorites"],
+        cta: "Watch reels in the app",
+        videoLabel: "ZertooEats reels demo: restaurant videos with a button to open the menu",
       },
       discover: {
         titlePrefix: "Discover more.",
