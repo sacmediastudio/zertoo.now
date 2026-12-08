@@ -15,6 +15,7 @@ export default function SelectSheet({
   value,
   onChange,
   allLabel,
+  valueLabel,
   title,
   grow,
 }: {
@@ -22,11 +23,14 @@ export default function SelectSheet({
   value: string | null;
   onChange: (value: string | null) => void;
   allLabel: string;
+  // Nombre de lo elegido cuando no está en `options`: la grilla permite elegir
+  // una categoría que todavía no tiene ningún negocio.
+  valueLabel?: string;
   title: string;
   grow?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const selectedLabel = value ? options.find((o) => o.value === value)?.label ?? allLabel : allLabel;
+  const selectedLabel = value ? options.find((o) => o.value === value)?.label ?? valueLabel ?? allLabel : allLabel;
 
   function select(next: string | null) {
     onChange(next);
@@ -38,7 +42,7 @@ export default function SelectSheet({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`flex items-center justify-between gap-1.5 rounded-[14px] bg-white px-3.5 py-[11px] text-[13px] font-semibold text-graphite ${SOFT_SHADOW} ${grow ? "flex-1 min-w-0" : "min-w-[58px] justify-center"}`}
+        className={`flex items-center justify-between gap-1.5 rounded-[14px] bg-white py-[11px] font-semibold text-graphite ${SOFT_SHADOW} ${grow ? "flex-1 min-w-0 px-3 text-[12px] min-[375px]:text-[13px]" : "min-w-[58px] justify-center px-3.5 text-[13px]"}`}
       >
         <span className={grow ? "flex-1 truncate text-left" : ""}>{selectedLabel}</span>
         <span className="text-xs text-graphite/50">▾</span>

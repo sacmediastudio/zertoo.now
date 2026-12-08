@@ -7,7 +7,7 @@ import { fetchListings, type ListingsResponse } from "@/lib/eats-api";
 import BusinessCard from "./_components/business-card";
 import FeaturedGrid from "./_components/featured-grid";
 import SpotlightCarousel from "./_components/spotlight-carousel";
-import SecondaryCategoryGrid from "./_components/secondary-category-grid";
+import CategoryGrid from "./_components/category-grid";
 import SelectSheet from "./_components/select-sheet";
 import FoodPeekImage from "./_components/food-peek-image";
 import EatsLangSwitch from "./_components/eats-lang-switch";
@@ -22,7 +22,6 @@ export default function HomeScreen() {
   const [fetching, setFetching] = useState(false);
   const [error, setError] = useState(false);
   const [category, setCategory] = useState<string | null>(null);
-  const [secondaryCategory, setSecondaryCategory] = useState<string | null>(null);
   const [priceRange, setPriceRange] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
@@ -38,7 +37,6 @@ export default function HomeScreen() {
       setData(
         await fetchListings({
           category,
-          secondaryCategory,
           priceRange,
           q: query || undefined,
           lat: coords?.lat,
@@ -50,7 +48,7 @@ export default function HomeScreen() {
     } finally {
       setFetching(false);
     }
-  }, [category, secondaryCategory, priceRange, query, coords]);
+  }, [category, priceRange, query, coords]);
 
   useEffect(() => {
     const timeout = setTimeout(load, query ? 300 : 0);
@@ -107,8 +105,8 @@ export default function HomeScreen() {
 
           <div className="mt-4 flex items-end gap-3">
             <FoodPeekImage />
-            <p className="flex flex-1 flex-col items-center self-center text-center text-[15px] font-bold leading-[19px] text-[#0a2808]">
-              <span className="animate-tagline-up">{t.taglinePart1}</span>
+            <p className="flex flex-1 -translate-y-2.5 flex-col items-center self-center text-center text-[15px] font-bold leading-[19px] text-[#0a2808]">
+              <span className="animate-tagline-up text-[30px] font-black leading-9">{t.taglinePart1}</span>
               <span className="animate-tagline-up text-[#dd5152]">{t.taglinePart2}</span>
             </p>
           </div>
@@ -123,7 +121,8 @@ export default function HomeScreen() {
               options={(data?.availableCategories ?? []).map((o) => ({ value: o.value, label: lang === "es" ? o.labelEs : o.labelEn }))}
               value={category}
               onChange={setCategory}
-              allLabel={t.all}
+              allLabel={t.allCategories}
+              valueLabel={category ? t.gridCategories[category as keyof typeof t.gridCategories] : undefined}
               title={t.categoryTitle}
             />
             <SelectSheet
@@ -134,10 +133,10 @@ export default function HomeScreen() {
               title={t.priceRangeTitle}
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="Zertoo Eats" className="h-8 w-auto" />
+            <img src="/logo.svg" alt="Zertoo Eats" className="h-6 w-auto shrink-0 min-[400px]:h-8" />
           </div>
 
-          <SecondaryCategoryGrid value={secondaryCategory} onChange={setSecondaryCategory} />
+          <CategoryGrid value={category} onChange={setCategory} />
 
           {!!data?.spotlight.length && <SpotlightCarousel businesses={data.spotlight} onPress={openBusiness} />}
 
