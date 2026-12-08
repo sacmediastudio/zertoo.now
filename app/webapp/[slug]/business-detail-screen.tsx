@@ -101,6 +101,22 @@ export default function BusinessDetailScreen({ slug }: { slug: string }) {
       </div>
     );
 
+  // "Ver menú" y "Cómo llegar" juntos, como en la app nativa.
+  const mainButton =
+    "pointer-events-auto flex h-12 items-center justify-center rounded-full px-4 min-[375px]:px-[22px] text-base font-extrabold shadow-[0_4px_10px_rgba(0,0,0,0.3)] transition-transform active:scale-[0.96]";
+  const mainButtons = (
+    <div className="flex flex-wrap justify-center gap-2.5 px-2">
+      <a href={tenant.menuUrl} target="_blank" rel="noopener noreferrer" className={`${mainButton} bg-lime text-graphite`}>
+        {t.business.viewMenu}
+      </a>
+      {directionsUrl && (
+        <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={`${mainButton} bg-graphite text-white`}>
+          📍 {t.actions.directions}
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-eats-bg pb-24">
       <header className="rounded-b-3xl bg-eats-header px-5 pb-4 pt-4">
@@ -121,6 +137,7 @@ export default function BusinessDetailScreen({ slug }: { slug: string }) {
               <div className="absolute left-1/2 top-5 -translate-x-1/2">
                 {logo("h-20 w-20 rounded-2xl border-2 border-white object-cover", "h-20 w-20 rounded-2xl border-2 border-white")}
               </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-[18px]">{mainButtons}</div>
             </div>
           ) : (
             <div className="mt-6">{logo("h-20 w-20 rounded-2xl object-cover", "h-20 w-20 rounded-2xl")}</div>
@@ -139,45 +156,27 @@ export default function BusinessDetailScreen({ slug }: { slug: string }) {
               )}
             </div>
 
+            {!tenant.heroImageUrl && <div className="mt-4">{mainButtons}</div>}
+
             <div className="mt-4 flex w-full items-start gap-3">
               <div className="min-w-0 flex-1">
                 {tenant.address && <p className="text-[13px] text-graphite/60">{tenant.address}</p>}
                 {tenant.contactPhone && <p className="text-[13px] text-graphite/60">{tenant.contactPhone}</p>}
               </div>
-              <div className="flex flex-wrap justify-end gap-2">
-                {tenant.promotions.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setPromoOpen(true)}
-                    className={`rounded-[10px] px-3.5 py-2 text-xs font-bold text-white ${hasSpecial ? "bg-eats-special" : "bg-eats-promo"}`}
-                  >
-                    {hasSpecial ? t.business.viewSpecial : t.business.viewPromo}
-                  </button>
-                )}
-                <a
-                  href={tenant.menuUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-[10px] bg-lime px-3.5 py-2 text-xs font-bold text-graphite"
+              {tenant.promotions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPromoOpen(true)}
+                  className={`rounded-[10px] px-3.5 py-2 text-xs font-bold text-white ${hasSpecial ? "bg-eats-special" : "bg-eats-promo"}`}
                 >
-                  {t.business.viewMenu}
-                </a>
-              </div>
+                  {hasSpecial ? t.business.viewSpecial : t.business.viewPromo}
+                </button>
+              )}
             </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-2.5">
-          {directionsUrl && (
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full rounded-[14px] bg-graphite py-3.5 text-center text-[13px] font-bold text-white"
-            >
-              📍 {t.actions.directions}
-            </a>
-          )}
           <a
             href={whatsappUrl}
             target="_blank"
