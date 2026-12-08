@@ -5,7 +5,7 @@ import { useLang } from "@/lib/lang-context";
 import { fetchReels, getDeviceId, type Reel } from "@/lib/eats-api";
 import NearMeButton from "./near-me-button";
 import ReelViewer from "./reel-viewer";
-import TintIcon from "./tint-icon";
+import NavIcon from "./nav-icon";
 
 // Orden aleatorio (Fisher–Yates): cada vez que se abre el visor sale una
 // mezcla distinta, no "los más recientes primero".
@@ -18,7 +18,11 @@ function shuffle<T>(items: T[]): T[] {
   return out;
 }
 
-// Barra fija inferior (Reels / Inicio / Cerca de mí / Perfil) — igual que la
+// Mismo ancho que la cápsula de "Cerca de mí", para que los iconos queden
+// a la misma distancia entre sí.
+const SLOT = "flex h-9 w-11 items-center justify-center text-white transition-transform active:scale-90";
+
+// Barra flotante (Reels / Premios / Inicio / Cerca de mí / Perfil) — igual que la
 // app nativa. El botón de play precarga los reels (si no hay ninguno, no se
 // muestra) y al tocarlo abre el visor a pantalla completa, en orden aleatorio.
 export default function BottomNavBar({
@@ -28,6 +32,7 @@ export default function BottomNavBar({
   onNearMeDeactivate,
   onNearMePress,
   onProfilePress,
+  onRewardsPress,
 }: {
   onHomePress: () => void;
   nearMeActive: boolean;
@@ -35,6 +40,7 @@ export default function BottomNavBar({
   onNearMeDeactivate: () => void;
   onNearMePress?: () => void;
   onProfilePress: () => void;
+  onRewardsPress: () => void;
 }) {
   const { t } = useLang();
   const [reels, setReels] = useState<Reel[]>([]);
@@ -62,15 +68,19 @@ export default function BottomNavBar({
 
   return (
     <>
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-graphite/10 bg-white pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5">
-        <div className="mx-auto flex max-w-xl items-center justify-center gap-8">
+      {/* El contenedor no atrapa toques: a los lados de la píldora se sigue pudiendo usar la página. */}
+      <nav className="pointer-events-none fixed inset-x-0 bottom-[max(16px,calc(env(safe-area-inset-bottom)-4px))] z-30 flex justify-center">
+        <div className="pointer-events-auto flex h-[60px] items-center gap-2.5 rounded-full bg-graphite px-2.5 shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
           {reels.length > 0 && (
-            <button type="button" onClick={openReels} aria-label={t.reels.title} className="p-1">
-              <TintIcon src="/nav/play.png" size={24} />
+            <button type="button" onClick={openReels} aria-label={t.reels.title} className={SLOT}>
+              <NavIcon name="play" />
             </button>
           )}
-          <button type="button" onClick={onHomePress} aria-label="Home" className="p-1">
-            <TintIcon src="/nav/home.png" size={24} />
+          <button type="button" onClick={onRewardsPress} aria-label={t.loyalty.title} className={SLOT}>
+            <NavIcon name="gift" />
+          </button>
+          <button type="button" onClick={onHomePress} aria-label="Home" className={SLOT}>
+            <NavIcon name="home" />
           </button>
           <NearMeButton
             active={nearMeActive}
@@ -78,8 +88,8 @@ export default function BottomNavBar({
             onDeactivate={onNearMeDeactivate}
             overridePress={onNearMePress}
           />
-          <button type="button" onClick={onProfilePress} aria-label="Profile" className="p-1">
-            <TintIcon src="/nav/user.png" size={24} />
+          <button type="button" onClick={onProfilePress} aria-label={t.profile.title} className={SLOT}>
+            <NavIcon name="user" />
           </button>
         </div>
       </nav>

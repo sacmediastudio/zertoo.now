@@ -135,6 +135,8 @@ export interface MyLoyaltyCard {
   visitsNeeded: number;
   reward: string;
   rewardsRedeemed: number;
+  // Premios con código que ya se enviaron por correo y siguen sin usar.
+  pendingRewards?: { name: string; expiresAt: string }[];
 }
 
 async function parseErrorMessage(res: Response, fallback: string): Promise<string> {
@@ -201,7 +203,7 @@ export function resetPassword(email: string, code: string, password: string) {
 export async function fetchMyLoyaltyCards(email: string, token: string): Promise<MyLoyaltyCard[]> {
   const search = new URLSearchParams({ email, token });
   const res = await fetch(`${API_BASE}/loyalty-account/cards?${search.toString()}`);
-  if (!res.ok) throw new Error(await parseErrorMessage(res, "No se pudieron cargar tus sellos."));
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, "No se pudieron cargar tus sellos."), res.status);
   const body = await res.json();
   return body.cards as MyLoyaltyCard[];
 }

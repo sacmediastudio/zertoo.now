@@ -46,6 +46,7 @@ export default function BusinessDetailScreen({ slug }: { slug: string }) {
       onNearMeDeactivate={() => {}}
       onNearMePress={() => router.push("/")}
       onProfilePress={() => router.push("/profile")}
+      onRewardsPress={() => router.push("/profile/loyalty")}
     />
   );
 

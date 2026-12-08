@@ -5,19 +5,16 @@ import { useRouter } from "next/navigation";
 import { useLang } from "@/lib/lang-context";
 import { getDeviceId, toggleReelLike, type Reel } from "@/lib/eats-api";
 import TintIcon from "./tint-icon";
+import NavIcon from "./nav-icon";
 
 const SHADOW = "[text-shadow:0_1px_4px_rgba(0,0,0,0.55)]";
 
 function HeartIcon({ filled }: { filled: boolean }) {
-  if (!filled) return <TintIcon src="/nav/heart.png" size={30} color="#fff" />;
   return (
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="#ff3b5c" stroke="#ff3b5c" strokeWidth="2" strokeLinejoin="round">
-      <path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.5 4.5c2 0 3.6 1 5.5 3 1.9-2 3.5-3 5.5-3C21 4.5 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z" />
-    </svg>
+    <span className={filled ? "text-[#ff3b5c]" : "text-white"}>
+      <NavIcon name={filled ? "heartFilled" : "heart"} size={29} />
+    </span>
   );
-}
-function PinIcon() {
-  return <TintIcon src="/nav/marker.png" size={30} color="#fff" />;
 }
 
 function directionsUrl(b: Reel["business"]): string | null {
@@ -117,12 +114,12 @@ function ReelPage({
           <HeartIcon filled={reel.liked} />
           <span className={`text-xs font-bold text-white ${SHADOW}`}>{reel.likes}</span>
         </button>
-        <button type="button" onClick={share} aria-label={t.reels.shareLabel}>
-          <TintIcon src="/nav/share.png" size={30} color="#fff" />
+        <button type="button" onClick={share} aria-label={t.reels.shareLabel} className="text-white">
+          <NavIcon name="share" size={29} />
         </button>
         {maps && (
-          <a href={maps} target="_blank" rel="noopener noreferrer" aria-label={t.reels.locationLabel}>
-            <PinIcon />
+          <a href={maps} target="_blank" rel="noopener noreferrer" aria-label={t.reels.locationLabel} className="text-white">
+            <NavIcon name="marker" size={29} />
           </a>
         )}
       </div>
@@ -140,8 +137,8 @@ function ReelPage({
       </button>
 
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-10 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5">
-        <button type="button" onClick={onClose} aria-label="Home">
-          <TintIcon src="/nav/home.png" size={26} color="#fff" />
+        <button type="button" onClick={onClose} aria-label="Home" className="text-white">
+          <NavIcon name="home" size={25} />
         </button>
         <a
           href={reel.business.menuUrl}
@@ -151,8 +148,8 @@ function ReelPage({
         >
           {t.business.viewMenu}
         </a>
-        <button type="button" onClick={() => router.push("/profile")} aria-label="Profile">
-          <TintIcon src="/nav/user.png" size={26} color="#fff" />
+        <button type="button" onClick={() => router.push("/profile")} aria-label="Profile" className="text-white">
+          <NavIcon name="user" size={25} />
         </button>
       </div>
     </section>

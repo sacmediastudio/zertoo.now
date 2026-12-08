@@ -70,24 +70,34 @@ body {
 }
 
 /* Pulso del botón "Cerca de mí" (mismo ritmo que la app nativa): cada
-   ~4.5s crece un poco y se tiñe de lima un instante. */
+   ~4.5s el icono crece un instante. */
 @keyframes near-pulse {
   0%,
-  77% {
+  78% {
     transform: scale(1);
-    background-color: rgba(255, 255, 255, 0.4);
   }
-  88% {
-    transform: scale(1.08);
-    background-color: #e7ff00;
+  89% {
+    transform: scale(1.25);
   }
   100% {
     transform: scale(1);
-    background-color: rgba(255, 255, 255, 0.4);
   }
 }
 .animate-near-pulse {
   animation: near-pulse 4.5s ease-in-out infinite;
+}
+
+/* "Mis premios" sube desde abajo, como en la app. */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.32s ease-out;
 }
 
 /* iOS Safari hace zoom automático al enfocar un campo con letra menor a

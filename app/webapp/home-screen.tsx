@@ -188,6 +188,7 @@ export default function HomeScreen() {
         onNearMeActivate={(lat, lng) => setCoords({ lat, lng })}
         onNearMeDeactivate={() => setCoords(null)}
         onProfilePress={() => router.push("/profile")}
+        onRewardsPress={() => router.push("/profile/loyalty")}
       />
     </div>
   );

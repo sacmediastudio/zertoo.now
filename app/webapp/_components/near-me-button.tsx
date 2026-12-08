@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLang } from "@/lib/lang-context";
-import TintIcon from "./tint-icon";
+import NavIcon from "./nav-icon";
 
 export default function NearMeButton({
   active,
@@ -41,26 +41,27 @@ export default function NearMeButton({
     );
   }
 
+  // Icono en lima para destacar entre los blancos; activo, cápsula lima.
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="relative">
       <button
         type="button"
         onClick={handlePress}
         disabled={loading}
         aria-label={loading ? t.nearMe.searching : active ? t.nearMe.activeLabel : t.nearMe.label}
         aria-pressed={active}
-        className={`relative flex h-9 w-11 items-center justify-center overflow-hidden rounded-full text-xs font-semibold ${
-          loading ? "opacity-60" : ""
-        } ${active ? "bg-lime text-graphite" : "animate-near-pulse border border-white/50 bg-white/40 text-graphite/60 backdrop-blur-md"}`}
+        className={`flex h-9 w-11 items-center justify-center rounded-full ${loading ? "opacity-60" : ""} ${
+          active ? "bg-lime text-graphite" : "animate-near-pulse text-lime"
+        }`}
       >
-        <TintIcon
-          src="/nav/marker.png"
-          size={20}
-          color={active ? "#002D09" : "rgba(0,45,9,0.6)"}
-          className="relative"
-        />
+        <NavIcon name="marker" />
       </button>
-      {error && <p className="px-1 text-[11px] text-red-600">{error}</p>}
+      {/* El aviso flota encima de la barra para no ensancharla. */}
+      {error && (
+        <p className="absolute bottom-[52px] left-1/2 w-[220px] -translate-x-1/2 rounded-[10px] bg-white px-2.5 py-1.5 text-center text-[11px] text-red-600 shadow">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
