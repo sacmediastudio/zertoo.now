@@ -110,3 +110,48 @@ body {
     font-size: 16px !important;
   }
 }
+
+/* Llama del botón de promos (misma coreografía que la app): parpadeo con
+   ciclo de ~1 s (alto/ancho + brasa naranja encima) y ladeo con ciclo de
+   ~2,1 s. Dos ciclos de duración distinta para que nunca se vea repetitivo. */
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1.039, 0.947); }
+  16.8% { transform: scale(0.94, 1.1); }
+  29.7% { transform: scale(1.0225, 0.9725); }
+  50.5% { transform: scale(0.962, 1.066); }
+  65.3% { transform: scale(1.05, 0.93); }
+  76.2% { transform: scale(0.984, 1.032); }
+}
+@keyframes flame-ember {
+  0%, 100% { opacity: 0.065; }
+  16.8% { opacity: 0.65; }
+  29.7% { opacity: 0.16; }
+  50.5% { opacity: 0.52; }
+  65.3% { opacity: 0; }
+  76.2% { opacity: 0.39; }
+}
+@keyframes flame-sway {
+  0%, 100% { transform: rotate(0deg); }
+  20.1% { transform: rotate(5deg); }
+  44.4% { transform: rotate(-4deg); }
+  62.1% { transform: rotate(2deg); }
+  84.1% { transform: rotate(-5deg); }
+}
+.flame-sway {
+  transform-origin: 50% 100%;
+  animation: flame-sway 2.14s ease-in-out infinite;
+}
+.flame-flicker {
+  transform-origin: 50% 100%;
+  animation: flame-flicker 1.01s ease-in-out infinite;
+}
+.flame-ember {
+  animation: flame-ember 1.01s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flame-sway,
+  .flame-flicker,
+  .flame-ember {
+    animation: none;
+  }
+}

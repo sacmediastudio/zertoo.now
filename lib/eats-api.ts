@@ -65,6 +65,10 @@ export interface BusinessDetailData {
   heroImageUrl: string | null;
   categoryLabelEs: string | null;
   categoryLabelEn: string | null;
+  priceRangeLabel: string | null;
+  hoursStatus: HoursStatus;
+  hoursStatusLabelEs: string;
+  hoursStatusLabelEn: string;
   address: string | null;
   contactPhone: string | null;
   latitude: number | null;
@@ -273,5 +277,44 @@ export async function toggleReelLike(reelId: string, deviceId: string): Promise<
     body: JSON.stringify({ deviceId }),
   });
   if (!res.ok) throw new Error(`like failed: ${res.status}`);
+  return res.json();
+}
+
+// ---------- Promos y especiales ----------
+
+export interface PromotionItem {
+  id: string;
+  kind: "PROMO" | "SPECIAL";
+  title: string;
+  description: string | null;
+  imageUrl: string | null;
+  startsAt: string | null;
+  endsAt: string | null;
+  tenantName: string;
+  tenantSlug: string;
+  tenantLogoUrl: string | null;
+}
+
+// Promos y especiales vigentes de todos los negocios.
+export async function fetchPromotions(): Promise<PromotionItem[]> {
+  const res = await fetch(`${API_BASE}/promotions`);
+  if (!res.ok) throw new Error(`promotions failed: ${res.status}`);
+  const body: { promotions: PromotionItem[] } = await res.json();
+  return body.promotions;
+}
+
+// ---------- Saludo editable del inicio ----------
+
+// Los cambia el admin de Zertoo; cada campo es null si no se personalizó.
+export interface HomeText {
+  titleEs: string | null;
+  subtitleEs: string | null;
+  titleEn: string | null;
+  subtitleEn: string | null;
+}
+
+export async function fetchHomeText(): Promise<HomeText> {
+  const res = await fetch(`${API_BASE}/home-text`);
+  if (!res.ok) throw new Error(`home-text failed: ${res.status}`);
   return res.json();
 }

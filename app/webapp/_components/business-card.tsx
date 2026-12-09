@@ -1,64 +1,79 @@
 "use client";
 
 import { useLang } from "@/lib/lang-context";
-import { hoursStatusColor, listingLabels, SOFT_SHADOW } from "@/lib/eats-ui";
+import { hoursStatusColor, listingLabels } from "@/lib/eats-ui";
 import type { Listing } from "@/lib/eats-api";
 
-// Fila de negocio de la lista — misma tarjeta que BusinessCard de la app nativa.
+// Tarjeta "foto primero" — igual que BusinessCard de la app nativa: la portada
+// arriba (con el estado de horario y la promo encima) y debajo solo lo
+// esencial en texto simple. Sin contenedor ni sombra: la foto es la tarjeta.
 export default function BusinessCard({ tenant, onPress }: { tenant: Listing; onPress: () => void }) {
   const { lang } = useLang();
   const labels = listingLabels(tenant, lang);
   const hoursColor = hoursStatusColor(tenant.hoursStatus);
 
+  const distance =
+    tenant.distanceKm !== null && tenant.distanceKm !== undefined
+      ? tenant.distanceKm < 1
+        ? `${Math.round(tenant.distanceKm * 1000)} m`
+        : `${tenant.distanceKm.toFixed(1)} km`
+      : null;
+  const meta = [labels.category, labels.secondary, tenant.priceRangeLabel, distance].filter(Boolean).join(" · ");
+
   return (
-    <button
-      type="button"
-      onClick={onPress}
-      className={`flex w-full items-center gap-3.5 rounded-[20px] bg-white p-3.5 text-left transition-opacity active:opacity-85 ${SOFT_SHADOW}`}
-    >
-      {tenant.logoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={tenant.logoUrl} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-      ) : (
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-graphite text-xl font-bold text-white">
-          {tenant.name.charAt(0).toUpperCase()}
-        </div>
-      )}
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold text-graphite">{tenant.name}</p>
-        <div className="mt-0.5 flex flex-wrap items-center gap-2">
-          {labels.category && (
-            <span className="rounded-full bg-eats-chip px-2 py-0.5 text-[11px] font-semibold text-graphite/60">{labels.category}</span>
-          )}
-          {labels.secondary && (
-            <span className="rounded-full bg-eats-chip px-2 py-0.5 text-[11px] font-semibold text-graphite/60">{labels.secondary}</span>
-          )}
-          {tenant.distanceKm !== null && tenant.distanceKm !== undefined && (
-            <span className="text-xs font-semibold text-graphite">
-              {tenant.distanceKm < 1 ? `${Math.round(tenant.distanceKm * 1000)} m` : `${tenant.distanceKm.toFixed(1)} km`}
+    <button type="button" onClick={onPress} className="flex w-full flex-col gap-1 text-left transition-opacity active:opacity-90">
+      <div className="relative mb-1.5 w-full">
+        {tenant.heroImageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={tenant.heroImageUrl} alt="" className="aspect-[2/1] w-full rounded-2xl bg-eats-chip object-cover" />
+        ) : (
+          <div className="flex aspect-[2.4/1] w-full items-center justify-center rounded-2xl bg-[#EEF1E4]">
+            {tenant.logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={tenant.logoUrl} alt="" className="h-[52%] w-[46%] object-contain" />
+            ) : (
+              <span className="flex h-[72px] w-[72px] items-center justify-center rounded-[20px] bg-graphite text-[30px] font-extrabold text-lime">
+                {tenant.name.charAt(0).toUpperCase()}
+              </span>
+            )}
+          </div>
+        )}
+
+        {labels.hours && (
+          <span className="absolute left-3 top-3 flex max-w-[70%] items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-[5px]">
+            <span className="h-[7px] w-[7px] shrink-0 rounded-full" style={{ backgroundColor: hoursColor }} />
+            <span className="truncate text-[11px] font-bold" style={{ color: hoursColor }}>
+              {labels.hours}
             </span>
-          )}
-        </div>
-        {tenant.address && <p className="mt-1 truncate text-xs text-graphite/50">{tenant.address}</p>}
-      </div>
-      <div className="flex shrink-0 flex-col items-end self-start">
-        {tenant.avgRating !== null && <span className="text-[13px] font-bold text-graphite">★ {tenant.avgRating.toFixed(1)}</span>}
+          </span>
+        )}
+
         {tenant.promoKind && (
           <span
-            className={`mt-2 rounded-full px-[9px] py-[3px] text-[10px] font-bold uppercase tracking-[0.3px] ${
-              tenant.promoKind === "SPECIAL" ? "bg-eats-special/[0.12] text-eats-special" : "bg-eats-promo/[0.14] text-eats-promo"
+            className={`absolute right-3 top-3 rounded-full px-2.5 py-[5px] text-[10px] font-extrabold uppercase tracking-[0.4px] text-white ${
+              tenant.promoKind === "SPECIAL" ? "bg-eats-special" : "bg-eats-promo"
             }`}
           >
             {tenant.promoKind === "SPECIAL" ? "Special" : "Promo"}
           </span>
         )}
-        <span className="mt-1.5 flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: hoursColor }} />
-          <span className="text-[10px] font-bold" style={{ color: hoursColor }}>
-            {labels.hours}
-          </span>
-        </span>
+
+        {tenant.heroImageUrl && tenant.logoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={tenant.logoUrl} alt="" className="absolute bottom-3 left-3 h-11 w-11 rounded-xl border-2 border-white bg-white object-cover" />
+        )}
       </div>
+
+      <div className="flex items-baseline justify-between gap-2.5">
+        <p className="min-w-0 flex-1 truncate text-[17px] font-extrabold tracking-[-0.2px] text-graphite">{tenant.name}</p>
+        {tenant.avgRating !== null && (
+          <span className="shrink-0 text-sm font-bold text-graphite">
+            ★ {tenant.avgRating.toFixed(1)}
+            {tenant.reviewCount > 0 && <span className="font-medium text-graphite/50"> ({tenant.reviewCount})</span>}
+          </span>
+        )}
+      </div>
+      {!!meta && <p className="truncate text-[13px] text-graphite/60">{meta}</p>}
     </button>
   );
 }

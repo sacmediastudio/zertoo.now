@@ -9,12 +9,16 @@ import FeaturedGrid from "./_components/featured-grid";
 import SpotlightCarousel from "./_components/spotlight-carousel";
 import CategoryGrid from "./_components/category-grid";
 import SelectSheet from "./_components/select-sheet";
-import FoodPeekImage from "./_components/food-peek-image";
+import DealsButton from "./_components/deals-button";
 import EatsLangSwitch from "./_components/eats-lang-switch";
 import BottomNavBar from "./_components/bottom-nav-bar";
+import { useHomeText } from "@/lib/home-text";
+import { useHasNewPromos } from "@/lib/new-promos";
+import { useAccountFirstName } from "@/lib/rewards-ready";
 
 // Port web de HomeScreen de la app nativa (zertoo-mobile-app): mismo
-// header con foto que se asoma, mismos filtros, mismas secciones.
+// encabezado con buscador, saludo, filtros en una fila, categorías
+// deslizables y las mismas secciones.
 export default function HomeScreen() {
   const { lang, t } = useLang();
   const router = useRouter();
@@ -25,6 +29,9 @@ export default function HomeScreen() {
   const [priceRange, setPriceRange] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const homeText = useHomeText(lang);
+  const firstName = useAccountFirstName();
+  const hasNewPromos = useHasNewPromos();
 
   // El spinner de pantalla completa solo en la primera carga; un cambio
   // de filtro sobre datos ya visibles usa un indicador chico.
@@ -58,10 +65,16 @@ export default function HomeScreen() {
   const openBusiness = (slug: string) => router.push(`/${slug}`);
 
   const nearMeActive = !!coords;
+  // Con búsqueda o filtros activos se quitan el carrusel y "Recomendados": los
+  // negocios que coinciden salen todos juntos en una sola lista de resultados.
+  const filtering = query.trim().length > 0 || !!category || !!priceRange || nearMeActive;
   const sections: { title: string; data: NonNullable<ListingsResponse["rest"]>; isFeatured?: boolean }[] = [];
   if (data) {
     if (nearMeActive && data.nearby) {
       sections.push({ title: t.search.nearestSection, data: data.nearby });
+    } else if (filtering) {
+      const all = [...data.featured, ...data.rest];
+      if (all.length) sections.push({ title: t.search.resultsSection, data: all });
     } else {
       if (data.featured.length) sections.push({ title: t.search.featuredSection, data: data.featured, isFeatured: true });
       if (data.rest.length)
@@ -74,18 +87,28 @@ export default function HomeScreen() {
   const totalShown = sections.reduce((sum, s) => sum + s.data.length, 0);
 
   return (
-    <div className="min-h-screen bg-eats-bg pb-24">
-      <header className="rounded-b-3xl bg-eats-header px-5 pt-4">
+    <div className="min-h-screen bg-white pb-24">
+      <header className="sticky top-0 z-20 rounded-b-3xl bg-eats-header px-5 pb-3.5 pt-3">
         <div className="mx-auto max-w-xl">
           <div className="flex items-center gap-2.5">
             <EatsLangSwitch />
             <div className="relative flex-1">
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 fill-graphite/50"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10.5 3a7.5 7.5 0 105.2 12.9l4.2 4.2a1 1 0 001.4-1.4l-4.2-4.2A7.5 7.5 0 0010.5 3zm0 2a5.5 5.5 0 110 11 5.5 5.5 0 010-11z"
+                />
+              </svg>
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.search.placeholder}
-                className="w-full rounded-[14px] border border-graphite/10 bg-white py-3 pl-3.5 pr-9 text-sm text-graphite outline-none placeholder:text-graphite/50"
+                className="h-[46px] w-full rounded-full bg-white pl-10 pr-[38px] text-[15px] text-graphite outline-none placeholder:text-graphite/50"
               />
               {query.length > 0 && (
                 <button
@@ -102,19 +125,31 @@ export default function HomeScreen() {
               )}
             </div>
           </div>
-
-          <div className="mt-4 flex items-end gap-3">
-            <FoodPeekImage />
-            <p className="flex flex-1 -translate-y-2.5 flex-col items-center self-center text-center text-[15px] font-bold leading-[19px] text-[#0a2808]">
-              <span className="animate-tagline-up text-[30px] font-black leading-9">{t.taglinePart1}</span>
-              <span className="animate-tagline-up text-[#dd5152]">{t.taglinePart2}</span>
-            </p>
-          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-xl flex-col gap-4 px-5 pt-4">
-        <div className="flex flex-col gap-3">
+      <main className="mx-auto flex max-w-xl flex-col gap-5 px-5 pt-5">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col items-start pt-1">
+            {firstName ? (
+              <>
+                <p className="max-w-full truncate text-[22px] font-extrabold leading-[27px] tracking-[-0.3px] text-[#0a2808]">
+                  {t.greeting(firstName)}
+                </p>
+                <p className="text-[15px] font-medium leading-5 text-graphite/60">{t.greetingSub}</p>
+              </>
+            ) : (
+              <>
+                <span className="animate-tagline-up text-[32px] font-black leading-9 tracking-[-0.5px] text-[#0a2808]">
+                  {homeText.title ?? t.taglinePart1}
+                </span>
+                <span className="animate-tagline-up text-xl font-bold leading-[26px] text-[#dd5152]">
+                  {homeText.subtitle ?? t.taglinePart2}
+                </span>
+              </>
+            )}
+          </div>
+
           <div className="flex items-center gap-2">
             <SelectSheet
               grow
@@ -132,13 +167,17 @@ export default function HomeScreen() {
               allLabel={t.priceRangeAll}
               title={t.priceRangeTitle}
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="Zertoo Eats" className="h-6 w-auto shrink-0 min-[400px]:h-8" />
+            <DealsButton label={t.dealsButton} badge={hasNewPromos} onClick={() => router.push("/promos")} />
           </div>
 
           <CategoryGrid value={category} onChange={setCategory} />
 
-          {!!data?.spotlight.length && <SpotlightCarousel businesses={data.spotlight} onPress={openBusiness} />}
+          {!filtering && !!data?.spotlight.length && (
+            <div className="flex flex-col gap-2.5">
+              <h2 className="text-[17px] font-bold tracking-[-0.2px] text-graphite">{t.search.spotlightSection}</h2>
+              <SpotlightCarousel businesses={data.spotlight} onPress={openBusiness} />
+            </div>
+          )}
 
           {loading && (
             <div className="flex justify-center py-6">
@@ -166,11 +205,11 @@ export default function HomeScreen() {
           !error &&
           sections.map((section) => (
             <section key={section.title} className="mb-2 flex flex-col gap-2.5">
-              <h2 className="text-[11px] font-bold uppercase tracking-[1.5px] text-graphite/50">{section.title}</h2>
+              <h2 className="text-[17px] font-bold tracking-[-0.2px] text-graphite">{section.title}</h2>
               {section.isFeatured ? (
                 <FeaturedGrid businesses={section.data} onPress={openBusiness} />
               ) : (
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-7">
                   {section.data.map((tenant) => (
                     <BusinessCard key={tenant.id} tenant={tenant} onPress={() => openBusiness(tenant.slug)} />
                   ))}

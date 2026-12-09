@@ -5,7 +5,7 @@ import TintIcon from "./tint-icon";
 
 // Las 10 categorías de comida más buscadas, en el mismo orden que la app
 // nativa. Son un acceso directo al mismo filtro de la lista "Todas las
-// categorías". Grilla fija de 2 filas de 5.
+// categorías". Van en una sola fila que se desliza a los lados.
 const OPTIONS = [
   { value: "BURGERS", icon: "/nav/categories/burgers.svg" },
   { value: "PIZZERIA", icon: "/nav/categories/pizzeria.svg" },
@@ -28,27 +28,25 @@ export default function CategoryGrid({
 }) {
   const { t } = useLang();
   return (
-    <div className="flex flex-wrap">
+    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
       {OPTIONS.map((opt) => {
         const active = value === opt.value;
         const label = t.gridCategories[opt.value];
-        // Una palabra larga se achica un poco para no cortarse.
-        const longWord = !label.includes(" ") && label.length > 11;
         return (
           <button
             key={opt.value}
             type="button"
             aria-pressed={active}
             onClick={() => onChange(active ? null : opt.value)}
-            className="mb-3.5 flex w-1/5 flex-col items-center gap-1.5 px-0.5"
+            className="flex w-20 shrink-0 flex-col items-center gap-1.5"
           >
-            <span
-              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-eats-header ${active ? "border-eats-secondary" : "border-transparent"}`}
-            >
-              <TintIcon src={opt.icon} size={22} color="#0a2808" />
+            <span className={`flex h-[60px] w-[60px] items-center justify-center rounded-full ${active ? "bg-graphite" : "bg-[#EEF1E4]"}`}>
+              <TintIcon src={opt.icon} size={26} color={active ? "#E7FF00" : "#0a2808"} />
             </span>
             <span
-              className={`line-clamp-2 text-center leading-3 text-eats-secondary ${longWord ? "text-[9px] tracking-tight" : "text-[10px]"} ${active ? "font-extrabold" : "font-semibold"}`}
+              className={`line-clamp-2 w-full text-center text-[11px] leading-[13px] ${
+                active ? "font-extrabold text-graphite" : "font-semibold text-graphite/60"
+              }`}
             >
               {label}
             </span>

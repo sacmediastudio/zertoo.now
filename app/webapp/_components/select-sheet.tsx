@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { SOFT_SHADOW } from "@/lib/eats-ui";
 
 export interface SheetOption {
   value: string;
   label: string;
 }
 
-// Selector que abre una "hoja" desde abajo — equivalente a
-// CategorySelect / PriceRangeSelect de la app nativa.
+// Selector en píldora que abre una "hoja" desde abajo — equivalente a
+// CategorySelect / PriceRangeSelect de la app nativa. Con un valor elegido
+// la píldora se pinta en verde oscuro con texto lima.
 export default function SelectSheet({
   options,
   value,
@@ -42,10 +42,12 @@ export default function SelectSheet({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`flex items-center justify-between gap-1.5 rounded-[14px] bg-white py-[11px] font-semibold text-graphite ${SOFT_SHADOW} ${grow ? "flex-1 min-w-0 px-3 text-[12px] min-[375px]:text-[13px]" : "min-w-[58px] justify-center px-3.5 text-[13px]"}`}
+        className={`flex h-10 items-center justify-center gap-1.5 rounded-full border px-4 text-sm font-semibold ${
+          value ? "border-graphite bg-graphite text-lime" : "border-graphite/10 bg-white text-graphite"
+        } ${grow ? "min-w-0 flex-1" : "shrink-0"}`}
       >
-        <span className={grow ? "flex-1 truncate text-left" : ""}>{selectedLabel}</span>
-        <span className="text-xs text-graphite/50">▾</span>
+        <span className="truncate">{selectedLabel}</span>
+        <span className={`text-xs ${value ? "text-lime" : "text-graphite/50"}`}>▾</span>
       </button>
 
       {open && (

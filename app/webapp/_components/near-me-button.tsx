@@ -9,12 +9,15 @@ export default function NearMeButton({
   onActivate,
   onDeactivate,
   overridePress,
+  label,
 }: {
   active: boolean;
   onActivate: (lat: number, lng: number) => void;
   onDeactivate: () => void;
   // En el detalle del negocio este botón solo vuelve al inicio.
   overridePress?: () => void;
+  // Nombre corto bajo el icono (el resto de la barra lo lleva igual).
+  label?: string;
 }) {
   const { t } = useLang();
   const [loading, setLoading] = useState(false);
@@ -50,11 +53,16 @@ export default function NearMeButton({
         disabled={loading}
         aria-label={loading ? t.nearMe.searching : active ? t.nearMe.activeLabel : t.nearMe.label}
         aria-pressed={active}
-        className={`flex h-9 w-11 items-center justify-center rounded-full ${loading ? "opacity-60" : ""} ${
-          active ? "bg-lime text-graphite" : "animate-near-pulse text-lime"
-        }`}
+        className={`flex h-[42px] w-[50px] flex-col items-center justify-center gap-[3px] ${loading ? "opacity-60" : ""}`}
       >
-        <NavIcon name="marker" />
+        <span
+          className={`flex h-5 w-10 items-center justify-center rounded-full ${
+            active ? "bg-lime text-graphite" : "animate-near-pulse text-lime"
+          }`}
+        >
+          <NavIcon name="marker" size={20} />
+        </span>
+        {label && <span className={`text-[9px] font-semibold leading-none ${active ? "text-lime" : "text-white/75"}`}>{label}</span>}
       </button>
       {/* El aviso flota encima de la barra para no ensancharla. */}
       {error && (
