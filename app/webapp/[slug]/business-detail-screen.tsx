@@ -6,6 +6,7 @@ import { useLang } from "@/lib/lang-context";
 import { fetchBusinessDetail, type BusinessDetailData } from "@/lib/eats-api";
 import EatsLangSwitch from "../_components/eats-lang-switch";
 import { hoursStatusColor } from "@/lib/eats-ui";
+import { trackBusiness } from "@/lib/track";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://zertooeats.com";
 
@@ -29,6 +30,7 @@ export default function BusinessDetailScreen({ slug }: { slug: string }) {
         if (cancelled) return;
         setTenant(data);
         setState("ready");
+        trackBusiness(data.slug, lang);
       })
       .catch(() => !cancelled && setState("error"));
     return () => {

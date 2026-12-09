@@ -5,7 +5,10 @@ const nextConfig = {
   // proxy del propio servidor para no depender de CORS ni exponer
   // otro dominio al navegador.
   async rewrites() {
-    return [{ source: "/eats-api/:path*", destination: "https://zertoo.app/api/public/eats/:path*" }];
+    // EATS_API_ORIGIN solo se usa para probar contra un servidor local; en
+    // producción no se define y se usa zertoo.app.
+    const origin = process.env.EATS_API_ORIGIN || "https://zertoo.app";
+    return [{ source: "/eats-api/:path*", destination: `${origin}/api/public/eats/:path*` }];
   },
   images: {
     // Mismos dominios que el proyecto principal — las fotos de los

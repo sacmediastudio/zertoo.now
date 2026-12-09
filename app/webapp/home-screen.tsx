@@ -15,6 +15,7 @@ import BottomNavBar from "./_components/bottom-nav-bar";
 import { useHomeText } from "@/lib/home-text";
 import { useHasNewPromos } from "@/lib/new-promos";
 import { useAccountFirstName } from "@/lib/rewards-ready";
+import { trackCategory } from "@/lib/track";
 
 // Port web de HomeScreen de la app nativa (zertoo-mobile-app): mismo
 // encabezado con buscador, saludo, filtros en una fila, categorías
@@ -63,6 +64,12 @@ export default function HomeScreen() {
   }, [load, query]);
 
   const openBusiness = (slug: string) => router.push(`/${slug}`);
+
+  // Elegir una categoría (grilla o lista) cuenta para las métricas; quitarla no.
+  const selectCategory = (value: string | null) => {
+    setCategory(value);
+    if (value) trackCategory(value, lang);
+  };
 
   const nearMeActive = !!coords;
   // Con búsqueda o filtros activos se quitan el carrusel y "Recomendados": los
@@ -155,7 +162,7 @@ export default function HomeScreen() {
               grow
               options={(data?.availableCategories ?? []).map((o) => ({ value: o.value, label: lang === "es" ? o.labelEs : o.labelEn }))}
               value={category}
-              onChange={setCategory}
+              onChange={selectCategory}
               allLabel={t.allCategories}
               valueLabel={category ? t.gridCategories[category as keyof typeof t.gridCategories] : undefined}
               title={t.categoryTitle}
@@ -170,7 +177,7 @@ export default function HomeScreen() {
             <DealsButton label={t.dealsButton} badge={hasNewPromos} onClick={() => router.push("/promos")} />
           </div>
 
-          <CategoryGrid value={category} onChange={setCategory} />
+          <CategoryGrid value={category} onChange={selectCategory} />
 
           {!filtering && !!data?.spotlight.length && (
             <div className="flex flex-col gap-2.5">

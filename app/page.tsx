@@ -6,6 +6,7 @@ import AppShowcase from "./landing/app-showcase";
 import ReelsShowcase from "./landing/reels-showcase";
 import Discover from "./landing/discover";
 import Cta from "./landing/cta";
+import WebVersionButton from "./landing/web-version-button";
 
 export default function LandingPage() {
   return (
@@ -20,6 +21,7 @@ export default function LandingPage() {
         <Cta />
       </main>
       <LandingFooter />
+      <WebVersionButton />
     </div>
   );
 }

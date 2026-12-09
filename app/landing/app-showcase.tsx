@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Heart, List, MapPin, Percent, type LucideIcon } from "lucide-react";
 import { HandNote } from "./hand-note";
 import { Reveal } from "./reveal";
+import PhoneMockup from "./phone-mockup";
 import { useLang } from "@/lib/lang-context";
 
 export default function AppShowcase() {
@@ -40,14 +41,7 @@ export default function AppShowcase() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="relative w-[min(100%,22rem)] sm:w-[min(100%,26rem)] lg:w-[min(100%,30rem)] xl:w-[32rem]"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/landing/app-phone.webp"
-              alt="ZertooEats app on a smartphone: search, food categories and popular restaurants nearby"
-              loading="lazy"
-              decoding="async"
-              className="relative z-10 w-full drop-shadow-[0_28px_50px_rgba(0,0,0,0.28)]"
-            />
+            <PhoneMockup className="relative z-10 w-full drop-shadow-[0_28px_50px_rgba(0,0,0,0.28)]" />
           </motion.div>
         </div>
 

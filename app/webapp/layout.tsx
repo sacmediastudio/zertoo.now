@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import VisitTracker from "./_components/visit-tracker";
 
 export const metadata: Metadata = {
   title: "Zertoo Eats! | Descubre dónde comer",
@@ -6,5 +7,10 @@ export const metadata: Metadata = {
 };
 
 export default function WebAppLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <VisitTracker />
+      {children}
+    </>
+  );
 }
